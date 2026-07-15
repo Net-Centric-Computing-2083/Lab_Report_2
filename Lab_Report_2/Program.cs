@@ -67,7 +67,7 @@ namespace StudentManagementSystem
             
             Console.WriteLine("=== Student Names ===");
 
-            string[] students = { "Ram", "Sita", "Hari", "Gita", "Shyam" };
+            string[] students = { "Sumit", "Jack", "Bob", "Harry", "John" };
 
             foreach (string name in students)
             {
