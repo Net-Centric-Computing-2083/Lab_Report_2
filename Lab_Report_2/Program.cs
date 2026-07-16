@@ -67,10 +67,10 @@ class Program
         string[] studentNames =
         {
             "Samikshya",
-            "Aayush",
+            "Shibu",
             "Riya",
-            "Nabin",
-            "Sujan"
+            "Meghna",
+            "Shakshi"
         };
 
         Console.WriteLine("Student Names:");
