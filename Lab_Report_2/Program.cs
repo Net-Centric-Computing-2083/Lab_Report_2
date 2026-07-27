@@ -14,122 +14,110 @@ class Person
 
     public virtual void DisplayInfo()
     {
-        Console.WriteLine($"Name: {Name}");
-        Console.WriteLine($"Age: {Age}");
+        Console.WriteLine($"Name: {Name}, Age: {Age}");
     }
 }
 
-// Derived Class: Student
+// Student Class
 class Student : Person, IDisplay
 {
-    public string StudentID { get; set; }
+    public string Faculty { get; set; }
 
     public override void DisplayInfo()
     {
-        Console.WriteLine("Student Information");
-        Console.WriteLine($"Name       : {Name}");
-        Console.WriteLine($"Age        : {Age}");
-        Console.WriteLine($"Student ID : {StudentID}");
+        Console.WriteLine($"Student Name: {Name}");
+        Console.WriteLine($"Age: {Age}");
+        Console.WriteLine($"Faculty: {Faculty}");
     }
 
     public void ShowDetails()
     {
-        Console.WriteLine("Displaying Details Using Interface");
-        Console.WriteLine($"Name       : {Name}");
-        Console.WriteLine($"Age        : {Age}");
-        Console.WriteLine($"Student ID : {StudentID}");
+        Console.WriteLine($"[Interface] {Name} studies in {Faculty}");
     }
 }
 
-// Derived Class: Teacher
+// Teacher Class
 class Teacher : Person
 {
     public string Subject { get; set; }
 
     public override void DisplayInfo()
     {
-        Console.WriteLine("Teacher Information");
-        Console.WriteLine($"Name    : {Name}");
-        Console.WriteLine($"Age     : {Age}");
-        Console.WriteLine($"Subject : {Subject}");
+        Console.WriteLine($"Teacher Name: {Name}");
+        Console.WriteLine($"Age: {Age}");
+        Console.WriteLine($"Subject: {Subject}");
     }
 }
 
 class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
-        // Task 1: Arrays and Strings
+        Console.WriteLine("===== Task 1: Arrays and Strings =====");
 
-
-        Console.WriteLine("===== Task 1: Arrays and Strings =====\n");
-
-        string[] studentNames =
+        string[] students =
         {
             "Samikshya",
-            "Shibu",
-            "Riya",
-            "Meghna",
-            "Shakshi"
+            "Ram",
+            "Sita",
+            "Hari",
+            "Gita"
         };
 
-        Console.WriteLine("Student Names:");
+        Console.WriteLine("\nStudent Names:");
 
-        foreach (string name in studentNames)
+        foreach (string s in students)
         {
-            Console.WriteLine(name);
+            Console.WriteLine(s);
         }
 
-        Console.WriteLine("\nString Operations:");
+        Console.WriteLine("\nString Operations");
 
         string text = "Student Management System";
 
-        Console.WriteLine("Original String : " + text);
-        Console.WriteLine("Uppercase       : " + text.ToUpper());
-        Console.WriteLine("Length          : " + text.Length);
-        Console.WriteLine("Replace Word    : " + text.Replace("Student", "College"));
+        Console.WriteLine("Original: " + text);
+        Console.WriteLine("Uppercase: " + text.ToUpper());
+        Console.WriteLine("Length: " + text.Length);
+        Console.WriteLine("Replace: " + text.Replace("Student", "College"));
 
-        // Task 2 & 3: Inheritance and Overriding
-        Console.WriteLine("\n===== Task 2 & 3 =====\n");
+        Console.WriteLine("\n===== Task 2 & 3: Inheritance and Overriding =====");
 
-        Student student = new Student
+        Student student = new Student()
         {
-            Name = "Samikshya Saud",
+            Name = "Samikshya",
             Age = 21,
-            StudentID = "CSIT001"
+            Faculty = "BSc CSIT"
         };
 
         student.DisplayInfo();
 
-        // Task 4: Runtime Polymorphism
-        Console.WriteLine("\n===== Task 4: Runtime Polymorphism =====\n");
+        Console.WriteLine("\n===== Task 4: Runtime Polymorphism =====");
 
-        Person[] people =
+        Person[] persons =
         {
-            new Student
+            new Student()
             {
-                Name = "Samikshya Saud",
-                Age = 21,
-                StudentID = "CSIT001"
+                Name="Aayush",
+                Age=20,
+                Faculty="BCA"
             },
 
-            new Teacher
+            new Teacher()
             {
-                Name = "Mr. Sharma",
-                Age = 40,
-                Subject = "Object-Oriented Programming"
+                Name="Mr. Sharma",
+                Age=40,
+                Subject="Computer Science"
             }
         };
 
-        foreach (Person person in people)
+        foreach(Person p in persons)
         {
-            person.DisplayInfo();
+            p.DisplayInfo();
             Console.WriteLine();
         }
 
-        // Task 5: Interface
+        Console.WriteLine("===== Task 5: Interface =====");
 
-        Console.WriteLine("===== Task 5: Interface =====\n");
         IDisplay display = student;
         display.ShowDetails();
     }
