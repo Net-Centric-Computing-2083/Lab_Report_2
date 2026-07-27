@@ -66,7 +66,7 @@ class Program
 
         string[] students =
         {
-            "Kushal",
+            "KushalPahadi80010932",
             "Ram",
             "Sita",
             "Hari",
@@ -140,5 +140,9 @@ class Program
 
         IDisplay display = s1;
         display.ShowDetails();
+
+
+
+        Console.ReadLine();
     }
 }
