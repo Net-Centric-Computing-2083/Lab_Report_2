@@ -14,6 +14,7 @@ class Person
 
     public virtual void DisplayInfo()
     {
+        Console.WriteLine("This program is compiled by Bhuwan Khatri");
         Console.WriteLine("Person Information");
         Console.WriteLine("Name: " + Name);
         Console.WriteLine("Age: " + Age);
@@ -89,8 +90,8 @@ class Program
         // Task 2 & 3
         Student std = new Student
         {
-            Name = "Sujita",
-            Age = 20,
+            Name = "Bhuwan Khatri",
+            Age = 21,
             Faculty = "BSc CSIT"
         };
 
