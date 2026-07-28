@@ -1,118 +1,138 @@
-﻿using System;
+using System;
 
-interface IDisplay
+namespace StudentManagementSystem
 {
-    void ShowDetails();
-}
-
-class Person
-{
-    public string Name;
-    public int Age;
-
-    public Person(string name, int age)
+    // Task 5: Interface
+    interface IDisplay
     {
-        Name = name;
-        Age = age;
+        void ShowDetails();
     }
 
-    public virtual void DisplayInfo()
+    // Task 2: Base Class
+    class Person
     {
-        Console.WriteLine("Name : " + Name);
-        Console.WriteLine("Age  : " + Age);
-    }
-}
+        public string Name { get; set; }
+        public int Age { get; set; }
 
-class Student : Person, IDisplay
-{
-    public int RollNo;
-
-    public Student(string name, int age, int rollNo)
-        : base(name, age)
-    {
-        RollNo = rollNo;
-    }
-
-    public override void DisplayInfo()
-    {
-        Console.WriteLine("Student Details");
-        Console.WriteLine("Name    : " + Name);
-        Console.WriteLine("Age     : " + Age);
-        Console.WriteLine("Roll No : " + RollNo);
-    }
-
-    public void ShowDetails()
-    {
-        Console.WriteLine("Showing Details Using Interface");
-        Console.WriteLine(Name + " (" + RollNo + ")");
-    }
-}
-
-class Teacher : Person
-{
-    public string Subject;
-
-    public Teacher(string name, int age, string subject)
-        : base(name, age)
-    {
-        Subject = subject;
-    }
-
-    public override void DisplayInfo()
-    {
-        Console.WriteLine("Teacher Details");
-        Console.WriteLine("Name    : " + Name);
-        Console.WriteLine("Age     : " + Age);
-        Console.WriteLine("Subject : " + Subject);
-    }
-}
-
-class Program
-{
-    static void Main(string[] args)
-    {
-        // Task 1 - Array
-        string[] names = { "Saurav", "Anish", "Sita", "Hari", "Ramesh" };
-
-        Console.WriteLine("Student Names");
-        foreach (string n in names)
+        // Task 3: Virtual Method
+        public virtual void DisplayInfo()
         {
-            Console.WriteLine(n);
+            Console.WriteLine("Person Name: " + Name);
+            Console.WriteLine("Age: " + Age);
+        }
+    }
+
+    // Derived Class Student
+    class Student : Person, IDisplay
+    {
+        public string Faculty { get; set; }
+
+        // Method Overriding
+        public override void DisplayInfo()
+        {
+            Console.WriteLine("Student Name: " + Name);
+            Console.WriteLine("Age: " + Age);
+            Console.WriteLine("Roll no: " + Roll no);
         }
 
-        // String Operations
-        Console.WriteLine();
-
-        string str = "Student Management System";
-
-        Console.WriteLine("Original : " + str);
-        Console.WriteLine("Upper    : " + str.ToUpper());
-        Console.WriteLine("Length   : " + str.Length);
-        Console.WriteLine("Replace  : " + str.Replace("Student", "College"));
-
-        // Inheritance and Overriding
-        Console.WriteLine();
-
-        Student s = new Student("Saurav", 21, 101);
-        s.DisplayInfo();
-
-        // Runtime Polymorphism
-        Console.WriteLine();
-
-        Person[] people = new Person[2];
-        people[0] = new Student("Anish", 20, 102);
-        people[1] = new Teacher("Ram Sharma", 42, "Computer");
-
-        foreach (Person p in people)
+        // Interface Method
+        public void ShowDetails()
         {
-            Console.WriteLine();
-            p.DisplayInfo();
+            Console.WriteLine("Student Details (Interface)");
+            Console.WriteLine("Name: " + Name);
+            Console.WriteLine("Age: " + Age);
+            Console.WriteLine("Roll no: " + Roll no);
         }
+    }
 
-        // Interface
-        Console.WriteLine();
+    // Another Derived Class
+    class Teacher : Person
+    {
+        public string Subject { get; set; }
 
-        IDisplay d = new Student("Sita", 19, 103);
-        d.ShowDetails();
+        public override void DisplayInfo()
+        {
+            Console.WriteLine("Teacher Name: " + Name);
+            Console.WriteLine("Age: " + Age);
+            Console.WriteLine("Subject: " + Subject);
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            
+            // Task 1: Arrays and Strings
+            
+            Console.WriteLine("=== Student Names ===");
+
+            string[] students = { "Ashna 80010917", "Jennie", "Rose", "Jisoo", "Lisa" };
+
+            foreach (string name in students)
+            {
+                Console.WriteLine(name);
+            }
+
+            Console.WriteLine("\n=== String Operations ===");
+
+            string text = "Student Management System";
+
+            Console.WriteLine("Original: " + text);
+            Console.WriteLine("Uppercase: " + text.ToUpper());
+            Console.WriteLine("Length: " + text.Length);
+            Console.WriteLine("Replace: " + text.Replace("Student", "College"));
+
+            
+            // Task 2 & 3: Inheritance and Overriding
+            
+            Console.WriteLine("\n=== Inheritance & Method Overriding ===");
+
+            Student s = new Student
+            {
+                Name = "Ashna 80010917",
+                Age = 21,
+                Roll no = 5
+            };
+
+            s.DisplayInfo();
+
+            
+            // Task 4: Runtime Polymorphism
+            
+            Console.WriteLine("\n=== Runtime Polymorphism ===");
+
+            Person[] people = new Person[2];
+
+            people[0] = new Student
+            {
+                Name = "Kimmy",
+                Age = 19,
+                Roll no = 2
+            };
+
+            people[1] = new Teacher
+            {
+                Name = "Mr. Shrestha",
+                Age = 40,
+                Subject = "Computer Science"
+            };
+
+            foreach (Person p in people)
+            {
+                p.DisplayInfo();
+                Console.WriteLine();
+            }
+
+            
+            // Task 5: Interface
+            
+            Console.WriteLine("=== Interface Demonstration ===");
+
+            IDisplay display = s;
+            display.ShowDetails();
+
+            Console.ReadKey();
+        }
     }
 }
