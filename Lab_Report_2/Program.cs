@@ -6,143 +6,129 @@ interface IDisplay
     void ShowDetails();
 }
 
-// Base Class
+// Base class
 class Person
 {
     public string Name { get; set; }
     public int Age { get; set; }
 
+    public Person(string name, int age)
+    {
+        Name = name;
+        Age = age;
+    }
+
+    // Virtual method
     public virtual void DisplayInfo()
     {
-        Console.WriteLine("Person Information");
-        Console.WriteLine($"Name: {Name}");
-        Console.WriteLine($"Age: {Age}");
+        Console.WriteLine($"Name: {Name}, Age: {Age}");
     }
 }
 
-// Derived Class Student
+// Derived Student class
 class Student : Person, IDisplay
 {
-    public int RollNo { get; set; }
+    public int StudentId { get; set; }
 
-    public override void DisplayInfo()
+    public Student(int studentId, string name, int age)
+        : base(name, age)
     {
-        Console.WriteLine("Student Information");
-        Console.WriteLine($"Name: {Name}");
-        Console.WriteLine($"Age: {Age}");
-        Console.WriteLine($"Roll No: {RollNo}");
+        StudentId = studentId;
     }
 
+    // Method overriding
+    public override void DisplayInfo()
+    {
+        Console.WriteLine(
+            $"Student ID: {StudentId}, Name: {Name}, Age: {Age}"
+        );
+    }
+
+    // Interface implementation
     public void ShowDetails()
     {
-        Console.WriteLine("\nDisplaying Details through Interface:");
-        Console.WriteLine($"Name: {Name}");
-        Console.WriteLine($"Age: {Age}");
-        Console.WriteLine($"Roll No: {RollNo}");
+        Console.WriteLine(
+            $"Student Details: {StudentId}, {Name}, {Age}"
+        );
     }
 }
 
-// Another Derived Class
+// Another derived class
 class Teacher : Person
 {
-    public string Subject { get; set; }
+    public string Department { get; set; }
+
+    public Teacher(string name, int age, string department)
+        : base(name, age)
+    {
+        Department = department;
+    }
 
     public override void DisplayInfo()
     {
-        Console.WriteLine("Teacher Information");
-        Console.WriteLine($"Name: {Name}");
-        Console.WriteLine($"Age: {Age}");
-        Console.WriteLine($"Subject: {Subject}");
+        Console.WriteLine(
+            $"Teacher Name: {Name}, Age: {Age}, Department: {Department}"
+        );
     }
 }
 
 class Program
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        // ------------------------------
-        // Task 1: Arrays and Strings
-        // ------------------------------
-
-        string[] students =
+        // Task 1: Arrays and strings
+        string[] studentNames =
         {
-            "Rusha Pokharel",
-            "Bob Thapa",
-            "Sam KC",
-            "Harry Kane",
-            "Luna Bhatta"
+            "Ram",
+            "Sita",
+            "Hari",
+            "Nisha",
+            "Kiran"
         };
 
-        Console.WriteLine("Student Names:");
+        Console.WriteLine("----- Student Names -----");
 
-        foreach (string student in students)
+        foreach (string studentName in studentNames)
         {
-            Console.WriteLine(student);
+            Console.WriteLine(studentName);
         }
 
-        Console.WriteLine("\nString Operations");
+        string name = studentNames[0];
+        string sentence = "Ram is a student.";
 
-        string text = "Student Management System";
+        Console.WriteLine("\n----- String Operations -----");
+        Console.WriteLine("Uppercase: " + name.ToUpper());
+        Console.WriteLine("Length: " + name.Length);
+        Console.WriteLine(
+            "Replace: " + sentence.Replace("student", "learner")
+        );
 
-        Console.WriteLine("Original String: " + text);
-        Console.WriteLine("Uppercase: " + text.ToUpper());
-        Console.WriteLine("Length: " + text.Length);
-        Console.WriteLine("Replace: " + text.Replace("Student", "College"));
+        // Task 2 and 3: Inheritance and method overriding
+        Student student = new Student(101, "Sita", 20);
 
-        // ------------------------------
-        // Task 2 & 3: Inheritance and Method Overriding
-        // ------------------------------
+        Console.WriteLine("\n----- Inheritance and Overriding -----");
+        student.DisplayInfo();
 
-        Student s1 = new Student()
-        {
-            Name = "Rusha",
-            Age = 21,
-            RollNo = 18
-        };
-
-        Console.WriteLine("\nInheritance and Method Overriding");
-        s1.DisplayInfo();
-
-        // ------------------------------
-        // Task 4: Runtime Polymorphism
-        // ------------------------------
-
-        Console.WriteLine("\nRuntime Polymorphism");
-
+        // Task 4: Runtime polymorphism
         Person[] people =
         {
-            new Student
-            {
-                Name="Amit",
-                Age=19,
-                RollNo=10
-            },
-
-            new Teacher
-            {
-                Name="Mr.Kandel",
-                Age=28,
-                Subject="Computer Science"
-            }
+            new Student(102, "Hari", 21),
+            new Teacher("Mr. Sharma", 40, "Computer Science")
         };
+
+        Console.WriteLine("\n----- Runtime Polymorphism -----");
 
         foreach (Person person in people)
         {
             person.DisplayInfo();
-            Console.WriteLine();
         }
 
-        // ------------------------------
         // Task 5: Interface
-        // ------------------------------
+        IDisplay display = student;
 
-        Console.WriteLine("Interface Demonstration");
-
-        IDisplay display = s1;
+        Console.WriteLine("\n----- Interface Implementation -----");
         display.ShowDetails();
 
-
-
-        Console.ReadLine();
+        Console.ReadKey();
     }
 }
