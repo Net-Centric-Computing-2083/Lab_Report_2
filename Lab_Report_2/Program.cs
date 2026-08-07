@@ -1,148 +1,105 @@
 ﻿using System;
 
-// Interface
 interface IDisplay
 {
     void ShowDetails();
 }
 
-// Base Class
 class Person
 {
-    public string Name { get; set; }
-    public int Age { get; set; }
+    public string Name;
+    public int Age;
 
     public virtual void DisplayInfo()
     {
-        Console.WriteLine("Person Information");
-        Console.WriteLine($"Name: {Name}");
-        Console.WriteLine($"Age: {Age}");
+        Console.WriteLine("Person");
+        Console.WriteLine("Name: " + Name);
+        Console.WriteLine("Age: " + Age);
     }
 }
 
-// Derived Class Student
 class Student : Person, IDisplay
 {
-    public int RollNo { get; set; }
+    public int RollNo;
 
     public override void DisplayInfo()
     {
-        Console.WriteLine("Student Information");
-        Console.WriteLine($"Name: {Name}");
-        Console.WriteLine($"Age: {Age}");
-        Console.WriteLine($"Roll No: {RollNo}");
+        Console.WriteLine("Student");
+        Console.WriteLine("Name: " + Name);
+        Console.WriteLine("Age: " + Age);
+        Console.WriteLine("Roll No: " + RollNo);
     }
 
     public void ShowDetails()
     {
-        Console.WriteLine("\nDisplaying Details through Interface:");
-        Console.WriteLine($"Name: {Name}");
-        Console.WriteLine($"Age: {Age}");
-        Console.WriteLine($"Roll No: {RollNo}");
+        Console.WriteLine("Interface Method");
+        Console.WriteLine("Name: " + Name);
+        Console.WriteLine("Age: " + Age);
+        Console.WriteLine("Roll No: " + RollNo);
     }
 }
 
-// Another Derived Class
 class Teacher : Person
 {
-    public string Subject { get; set; }
+    public string Subject;
 
     public override void DisplayInfo()
     {
-        Console.WriteLine("Teacher Information");
-        Console.WriteLine($"Name: {Name}");
-        Console.WriteLine($"Age: {Age}");
-        Console.WriteLine($"Subject: {Subject}");
+        Console.WriteLine("Teacher");
+        Console.WriteLine("Name: " + Name);
+        Console.WriteLine("Age: " + Age);
+        Console.WriteLine("Subject: " + Subject);
     }
 }
 
 class Program
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        // ------------------------------
-        // Task 1: Arrays and Strings
-        // ------------------------------
-
-        string[] students =
-        {
-            "Rusha Pokharel",
-            "Bob Thapa",
-            "Sam KC",
-            "Harry Kane",
-            "Luna Bhatta"
-        };
+        // Task 1
+        string[] students = { "Ram", "Shyam", "Hari", "Sita", "Gita" };
 
         Console.WriteLine("Student Names:");
-
-        foreach (string student in students)
+        foreach (string name in students)
         {
-            Console.WriteLine(student);
+            Console.WriteLine(name);
         }
 
+        string text = "Tribhuvan University";
         Console.WriteLine("\nString Operations");
-
-        string text = "Student Management System";
-
-        Console.WriteLine("Original String: " + text);
-        Console.WriteLine("Uppercase: " + text.ToUpper());
+        Console.WriteLine(text.ToUpper());
         Console.WriteLine("Length: " + text.Length);
-        Console.WriteLine("Replace: " + text.Replace("Student", "College"));
-
-        // ------------------------------
-        // Task 2 & 3: Inheritance and Method Overriding
-        // ------------------------------
-
-        Student s1 = new Student()
-        {
-            Name = "Rusha",
-            Age = 21,
-            RollNo = 18
-        };
+        Console.WriteLine(text.Replace("University", "Uni"));
 
         Console.WriteLine("\nInheritance and Method Overriding");
-        s1.DisplayInfo();
 
-        // ------------------------------
-        // Task 4: Runtime Polymorphism
-        // ------------------------------
+        Student s = new Student();
+        s.Name = "Ram";
+        s.Age = 20;
+        s.RollNo = 1;
+        s.DisplayInfo();
 
         Console.WriteLine("\nRuntime Polymorphism");
 
-        Person[] people =
+        Person[] persons = new Person[2];
+        persons[0] = s;
+        persons[1] = new Teacher()
         {
-            new Student
-            {
-                Name="Amit",
-                Age=19,
-                RollNo=10
-            },
-
-            new Teacher
-            {
-                Name="Mr.Kandel",
-                Age=28,
-                Subject="Computer Science"
-            }
+            Name = "Hari Sir",
+            Age = 40,
+            Subject = "Computer Science"
         };
 
-        foreach (Person person in people)
+        foreach (Person p in persons)
         {
-            person.DisplayInfo();
+            p.DisplayInfo();
             Console.WriteLine();
         }
 
-        // ------------------------------
-        // Task 5: Interface
-        // ------------------------------
+        Console.WriteLine("Interface");
 
-        Console.WriteLine("Interface Demonstration");
+        s.ShowDetails();
 
-        IDisplay display = s1;
-        display.ShowDetails();
-
-
-
-        Console.ReadLine();
+        Console.ReadKey();
     }
 }
