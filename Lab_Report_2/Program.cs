@@ -1,17 +1,24 @@
 ﻿using System;
 
-// Interface
+// Interface for displaying information
 interface IDisplay
 {
     void ShowDetails();
 }
 
-// Base Class
+// Base class
 class Person
 {
     public string Name { get; set; }
     public int Age { get; set; }
 
+    public Person(string name, int age)
+    {
+        Name = name;
+        Age = age;
+    }
+
+    // Virtual method for method overriding
     public virtual void DisplayInfo()
     {
         Console.WriteLine("Person Information");
@@ -20,129 +27,163 @@ class Person
     }
 }
 
-// Derived Class Student
+// Derived class Student
 class Student : Person, IDisplay
 {
-    public int RollNo { get; set; }
+    public int StudentId { get; set; }
+    public string Faculty { get; set; }
 
+    public Student(
+        string name,
+        int age,
+        int studentId,
+        string faculty
+    ) : base(name, age)
+    {
+        StudentId = studentId;
+        Faculty = faculty;
+    }
+
+    // Overriding the base class method
     public override void DisplayInfo()
     {
         Console.WriteLine("Student Information");
         Console.WriteLine($"Name: {Name}");
         Console.WriteLine($"Age: {Age}");
-        Console.WriteLine($"Roll No: {RollNo}");
+        Console.WriteLine($"Student ID: {StudentId}");
+        Console.WriteLine($"Faculty: {Faculty}");
     }
 
+    // Interface method implementation
     public void ShowDetails()
     {
-        Console.WriteLine("\nDisplaying Details through Interface:");
+        Console.WriteLine("Student Details Through Interface");
         Console.WriteLine($"Name: {Name}");
         Console.WriteLine($"Age: {Age}");
-        Console.WriteLine($"Roll No: {RollNo}");
+        Console.WriteLine($"Student ID: {StudentId}");
+        Console.WriteLine($"Faculty: {Faculty}");
     }
 }
 
-// Another Derived Class
+// Derived class Teacher
 class Teacher : Person
 {
+    public int TeacherId { get; set; }
     public string Subject { get; set; }
 
+    public Teacher(
+        string name,
+        int age,
+        int teacherId,
+        string subject
+    ) : base(name, age)
+    {
+        TeacherId = teacherId;
+        Subject = subject;
+    }
+
+    // Overriding the base class method
     public override void DisplayInfo()
     {
         Console.WriteLine("Teacher Information");
         Console.WriteLine($"Name: {Name}");
         Console.WriteLine($"Age: {Age}");
+        Console.WriteLine($"Teacher ID: {TeacherId}");
         Console.WriteLine($"Subject: {Subject}");
     }
 }
 
 class Program
 {
-    static void Main()
+    static void Main(string[] args)
     {
-        // ------------------------------
         // Task 1: Arrays and Strings
-        // ------------------------------
+        Console.WriteLine("TASK 1: ARRAYS AND STRINGS");
+        Console.WriteLine("==========================");
 
-        string[] students =
+        string[] studentNames =
         {
-            "Rusha Pokharel",
-            "Bob Thapa",
-            "Sam KC",
-            "Harry Kane",
-            "Luna Bhatta"
+            "Shreebisha Shrestha",
+            "Dinesh Karki",
+            "Aayush Sharma",
+            "Priya Thapa",
+            "Suman Rai"
         };
 
-        Console.WriteLine("Student Names:");
+        Console.WriteLine("\nStudent Names:");
 
-        foreach (string student in students)
+        foreach (string name in studentNames)
         {
-            Console.WriteLine(student);
+            Console.WriteLine(name);
         }
 
-        Console.WriteLine("\nString Operations");
+        string selectedName = studentNames[0];
 
-        string text = "Student Management System";
+        Console.WriteLine("\nString Operations:");
+        Console.WriteLine($"Original String: {selectedName}");
+        Console.WriteLine($"Uppercase: {selectedName.ToUpper()}");
+        Console.WriteLine($"String Length: {selectedName.Length}");
+        Console.WriteLine(
+            $"After Replacement: {selectedName.Replace("Shreebisha", "Bisha")}"
+        );
 
-        Console.WriteLine("Original String: " + text);
-        Console.WriteLine("Uppercase: " + text.ToUpper());
-        Console.WriteLine("Length: " + text.Length);
-        Console.WriteLine("Replace: " + text.Replace("Student", "College"));
+        // Creating a Student object
+        Student student = new Student(
+            "Shreebisha Shrestha",
+            21,
+            80010951,
+            "BSc. CSIT"
+        );
 
-        // ------------------------------
-        // Task 2 & 3: Inheritance and Method Overriding
-        // ------------------------------
+        // Task 2: Inheritance
+        Console.WriteLine("\n\nTASK 2: INHERITANCE");
+        Console.WriteLine("===================");
 
-        Student s1 = new Student()
-        {
-            Name = "Rusha",
-            Age = 21,
-            RollNo = 18
-        };
+        Console.WriteLine($"Name: {student.Name}");
+        Console.WriteLine($"Age: {student.Age}");
+        Console.WriteLine($"Student ID: {student.StudentId}");
+        Console.WriteLine($"Faculty: {student.Faculty}");
 
-        Console.WriteLine("\nInheritance and Method Overriding");
-        s1.DisplayInfo();
+        // Task 3: Method Overriding
+        Console.WriteLine("\n\nTASK 3: METHOD OVERRIDING");
+        Console.WriteLine("=========================");
 
-        // ------------------------------
+        student.DisplayInfo();
+
         // Task 4: Runtime Polymorphism
-        // ------------------------------
-
-        Console.WriteLine("\nRuntime Polymorphism");
+        Console.WriteLine("\n\nTASK 4: RUNTIME POLYMORPHISM");
+        Console.WriteLine("============================");
 
         Person[] people =
         {
-            new Student
-            {
-                Name="Amit",
-                Age=19,
-                RollNo=10
-            },
+            new Student(
+                "Shreebisha Shrestha",
+                21,
+                80010951,
+                "BSc. CSIT"
+            ),
 
-            new Teacher
-            {
-                Name="Mr.Kandel",
-                Age=28,
-                Subject="Computer Science"
-            }
+            new Teacher(
+                "Dinesh Karki",
+                35,
+                101,
+                "Net-Centric Computing"
+            )
         };
 
         foreach (Person person in people)
         {
-            person.DisplayInfo();
             Console.WriteLine();
+            person.DisplayInfo();
         }
 
-        // ------------------------------
         // Task 5: Interface
-        // ------------------------------
+        Console.WriteLine("\n\nTASK 5: INTERFACE");
+        Console.WriteLine("=================");
 
-        Console.WriteLine("Interface Demonstration");
-
-        IDisplay display = s1;
+        IDisplay display = student;
         display.ShowDetails();
 
-
-
-        Console.ReadLine();
+        Console.WriteLine("\n\nAll Lab 2 tasks completed successfully.");
     }
 }
